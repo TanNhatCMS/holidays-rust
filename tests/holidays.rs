@@ -214,6 +214,42 @@ fn uses_date_only_lunar_rules_without_historical_timezone_database_disagreement(
 }
 
 #[test]
+fn korean_lunar_holidays_match_kasi_and_php() {
+    for (year, new_year, buddha, chuseok) in [
+        (1997, "1997-02-08", "1997-05-14", "1997-09-16"),
+        (2001, "2001-01-24", "2001-05-01", "2001-10-01"),
+        (2012, "2012-01-23", "2012-05-28", "2012-09-30"),
+        (2023, "2023-01-22", "2023-05-27", "2023-09-29"),
+        (2024, "2024-02-10", "2024-05-15", "2024-09-17"),
+        (2027, "2027-02-07", "2027-05-13", "2027-09-15"),
+        (2028, "2028-01-27", "2028-05-02", "2028-10-03"),
+        (2030, "2030-02-03", "2030-05-09", "2030-09-12"),
+        (2040, "2040-02-12", "2040-05-18", "2040-09-21"),
+    ] {
+        let holidays = Holidays::for_country("kr", year).unwrap().get().unwrap();
+        let new_year = date(new_year);
+        let chuseok = date(chuseok);
+
+        for (name, expected) in [
+            ("설날 연휴 1", new_year.pred_opt().unwrap()),
+            ("설날", new_year),
+            ("설날 연휴 2", new_year.succ_opt().unwrap()),
+            ("부처님 오신날", date(buddha)),
+            ("추석 연휴 1", chuseok.pred_opt().unwrap()),
+            ("추석", chuseok),
+            ("추석 연휴 2", chuseok.succ_opt().unwrap()),
+        ] {
+            let holiday = holidays
+                .iter()
+                .find(|holiday| holiday.name == name)
+                .unwrap();
+            assert_eq!(holiday.date, expected, "{year}: {name}");
+            assert_eq!(holiday.holiday_type, HolidayType::National);
+        }
+    }
+}
+
+#[test]
 fn calculates_sourced_calendar_dates_instead_of_inheriting_reference_errors() {
     // Sources and the boundaries each example exercises are in tools/calendar-sources.md.
     for (country, year, name, expected) in [

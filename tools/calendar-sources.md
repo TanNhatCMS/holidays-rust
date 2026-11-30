@@ -23,7 +23,13 @@ The [2023 federal gazette](https://www.kabinet.gov.my/storage/2024/11/20220725_w
 
 ## Chinese-calendar dates
 
-Use ICU4X's maintained traditional Chinese calendar calculation rather than the removed copy of ICU 76.1's astronomical implementation. [Hong Kong's official 2027 calendar](https://www.gov.hk/en/about/abouthk/holiday/2027.htm) places Lunar New Year on February 6 and its following holidays on February 8 and 9. February 7 is Sunday. The shared calculation also affects Indonesia, Korea, Malaysia, Vietnam and Taiwan's fallback outside its official-calendar window. Local lunar-calendar announcements remain authoritative.
+Use ICU4X's maintained traditional Chinese calendar calculation rather than the removed copy of ICU 76.1's astronomical implementation. [Hong Kong's official 2027 calendar](https://www.gov.hk/en/about/abouthk/holiday/2027.htm) places Lunar New Year on February 6 and its following holidays on February 8 and 9. February 7 is Sunday. The shared calculation also affects Indonesia, Malaysia, Vietnam and Taiwan's fallback outside its official-calendar window. Local lunar-calendar announcements remain authoritative.
+
+## Korean lunar-calendar dates
+
+Korea uses ICU4X's `KoreanTraditional` calendar, not the Chinese calendar. The [KASI monthly converter](https://astro.kasi.re.kr/life/pageView/5?search_year=2028&search_month=01&search_dp=1&search_check=G) identifies Seollal as lunar 1/1, Buddha's Birthday as 4/8 and Chuseok as 8/15. All three dates were checked for 1997, 2001, 2012, 2023, 2024, 2027, 2028, 2030 and 2040. KASI's official [2012 announcement](https://www.kasi.re.kr/kor/publication/post/newsMaterial/2421) and [2023 announcement](https://www.kasi.re.kr/kor/publication/post/newsMaterial/29168) also confirm Buddha's Birthday on May 28, 2012 and May 27, 2023. The 2012 case exercises Korea's different leap month; 1997, 2028 and 2030 exercise different new-moon dates, and 2040 exercises Chuseok's one-day difference.
+
+The Korean differential fingerprint was independently generated from [PHP's merged Korean calendar fix](https://github.com/spatie/holidays/commit/4248248fd5f161d4e07d613f84d59da352455759) on ICU 76.1 for 1901 through 2100. It matches the Rust output for all 200 years. Other countries still use their existing calendars. This does not add substitute holidays or the 2026 holidays from PHP PR #360.
 
 ## Greece and Orthodox Easter
 

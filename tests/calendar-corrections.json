@@ -157,15 +157,15 @@
     "country": "kr",
     "region": null,
     "locale": null,
-    "sha256": "5f30e72c38e6b6c840abdc035f7a7e7a4bce233b43a16fdc9abd7dcc09775a04",
-    "reason": "tools/calendar-sources.md: Chinese-calendar dates"
+    "sha256": "ca2163e5618e8754648eef7fd41d9fa8e9d07aa8b434db034bb45660c0b4c91b",
+    "reason": "tools/calendar-sources.md: Korean lunar-calendar dates"
   },
   {
     "country": "kr",
     "region": null,
     "locale": "unknown",
-    "sha256": "5f30e72c38e6b6c840abdc035f7a7e7a4bce233b43a16fdc9abd7dcc09775a04",
-    "reason": "tools/calendar-sources.md: Chinese-calendar dates"
+    "sha256": "ca2163e5618e8754648eef7fd41d9fa8e9d07aa8b434db034bb45660c0b4c91b",
+    "reason": "tools/calendar-sources.md: Korean lunar-calendar dates"
   },
   {
     "country": "xk",

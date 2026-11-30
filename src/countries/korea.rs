@@ -68,58 +68,69 @@ impl Rules<'_> {
         .concat())
     }
     pub(super) fn get_lunar_new_year_holiday(&self, year: i32) -> Result<Vec<Holiday>, Error> {
-        let first_of_jan_in_chinese_calendar = chinese_to_gregorian_date("01-01", year)?;
+        let new_year = korean_to_gregorian_date(year, 1, 1)?;
         Ok(vec![
             Holiday {
                 name: "설날 연휴 1".to_owned(),
-                date: (first_of_jan_in_chinese_calendar) + Duration::days(i64::from(-(1))),
+                date: new_year - Duration::days(1),
                 holiday_type: HolidayType::National,
                 region: None,
             },
             Holiday {
                 name: "설날".to_owned(),
-                date: first_of_jan_in_chinese_calendar,
+                date: new_year,
                 holiday_type: HolidayType::National,
                 region: None,
             },
             Holiday {
                 name: "설날 연휴 2".to_owned(),
-                date: (first_of_jan_in_chinese_calendar) + Duration::days(i64::from(1)),
+                date: new_year + Duration::days(1),
                 holiday_type: HolidayType::National,
                 region: None,
             },
         ])
     }
     pub(super) fn get_lunar_buddhas_birthday(&self, year: i32) -> Result<Vec<Holiday>, Error> {
-        let buddhas_birthday_in_chinese_calendar = chinese_to_gregorian_date("04-08", year)?;
         Ok(vec![Holiday {
             name: "부처님 오신날".to_owned(),
-            date: buddhas_birthday_in_chinese_calendar,
+            date: korean_to_gregorian_date(year, 4, 8)?,
             holiday_type: HolidayType::National,
             region: None,
         }])
     }
     pub(super) fn get_lunar_chuseok(&self, year: i32) -> Result<Vec<Holiday>, Error> {
-        let chuseok_in_chinese_calendar = chinese_to_gregorian_date("08-15", year)?;
+        let chuseok = korean_to_gregorian_date(year, 8, 15)?;
         Ok(vec![
             Holiday {
                 name: "추석 연휴 1".to_owned(),
-                date: (chuseok_in_chinese_calendar) + Duration::days(i64::from(-(1))),
+                date: chuseok - Duration::days(1),
                 holiday_type: HolidayType::National,
                 region: None,
             },
             Holiday {
                 name: "추석".to_owned(),
-                date: chuseok_in_chinese_calendar,
+                date: chuseok,
                 holiday_type: HolidayType::National,
                 region: None,
             },
             Holiday {
                 name: "추석 연휴 2".to_owned(),
-                date: (chuseok_in_chinese_calendar) + Duration::days(i64::from(1)),
+                date: chuseok + Duration::days(1),
                 holiday_type: HolidayType::National,
                 region: None,
             },
         ])
     }
+}
+
+fn korean_to_gregorian_date(year: i32, month: u8, day: u8) -> Result<Date, Error> {
+    let converted = icu_calendar::Date::try_new_korean_traditional(
+        year,
+        icu_calendar::types::Month::new(month),
+        day,
+    )
+    .map_err(|error| Error::Calculation(error.to_string()))?;
+
+    Date::from_num_days_from_ce_opt(converted.to_rata_die().to_i64_date() as i32)
+        .ok_or(Error::UnsupportedYear)
 }
