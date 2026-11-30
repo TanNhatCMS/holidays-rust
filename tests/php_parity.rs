@@ -83,7 +83,11 @@ fn checks_every_calendar_against_the_reference_and_sourced_corrections() {
             hash.update(b"\n");
             cases += 1;
         }
-        let digest = format!("{:x}", hash.finalize());
+        let digest: String = hash
+            .finalize()
+            .iter()
+            .map(|byte| format!("{byte:02x}"))
+            .collect();
         if &digest != expected || successful_years != row.successful_years {
             failures.push(format!(
                 "{row:?}: got {digest}, {successful_years} successful years"
