@@ -170,8 +170,8 @@ impl Rules<'_> {
                     format!("{}{}", " ".to_owned(), key + (1))
                 };
                 holidays.push(Holiday {
-                    name: format!("Ramazon Hayiti{}", prefix.clone()),
-                    date: parse_date(&(format!("{}-{}", year, holiday.clone())))?,
+                    name: format!("Ramazon Hayiti{}", prefix),
+                    date: parse_date(&(format!("{}-{}", year, holiday)))?,
                     holiday_type: HolidayType::National,
                     region: None,
                 });
@@ -289,8 +289,8 @@ impl Rules<'_> {
                     format!("{}{}", " ".to_owned(), key + (1))
                 };
                 holidays.push(Holiday {
-                    name: format!("Qurbon Hayiti{}", prefix.clone()),
-                    date: parse_date(&(format!("{}-{}", year, holiday.clone())))?,
+                    name: format!("Qurbon Hayiti{}", prefix),
+                    date: parse_date(&(format!("{}-{}", year, holiday)))?,
                     holiday_type: HolidayType::National,
                     region: None,
                 });

@@ -101,9 +101,7 @@ impl Rules<'_> {
         if (year) > (2024) {
             holidays = (holidays.clone())
                 .into_iter()
-                .filter(|holiday| {
-                    ((holiday.clone()).name.clone()) != "Deň boja za slobodu a demokraciu"
-                })
+                .filter(|holiday| holiday.name != "Deň boja za slobodu a demokraciu")
                 .collect::<Vec<Holiday>>();
         }
         Ok(holidays.clone())

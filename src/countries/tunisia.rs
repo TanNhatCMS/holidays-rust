@@ -277,7 +277,7 @@ impl Rules<'_> {
             convert_periods(
                 "Eid al-Fitr".to_owned(),
                 year,
-                (eid_al_fitr.clone())
+                eid_al_fitr
                     .first()
                     .cloned()
                     .ok_or_else(|| Error::Calculation("Tunisia".into()))?,
@@ -289,7 +289,7 @@ impl Rules<'_> {
             convert_periods(
                 "Eid al-Adha".to_owned(),
                 year,
-                (eid_al_adha.clone())
+                eid_al_adha
                     .first()
                     .cloned()
                     .ok_or_else(|| Error::Calculation("Tunisia".into()))?,

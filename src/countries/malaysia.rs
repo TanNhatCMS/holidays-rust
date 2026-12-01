@@ -148,7 +148,7 @@ impl Rules<'_> {
             ]
             .concat(),
         };
-        self.unique_holidays(holidays.clone())
+        self.unique_holidays(holidays)
     }
     pub(super) fn unique_holidays(&self, holidays: Vec<Holiday>) -> Result<Vec<Holiday>, Error> {
         let mut seen = std::collections::HashSet::new();
@@ -291,37 +291,28 @@ impl Rules<'_> {
                 region: Some("ktn".to_owned()),
             });
         }
-        let king_birthday = match () {
-            _ if (((2010..=2022).collect::<Vec<_>>()).contains(&(year))) => {
-                Some(super::date(year, 11, 11)?)
-            }
-            _ if (((2023..=2026).collect::<Vec<_>>()).contains(&(year))) => {
-                Some(super::date(year, 9, 29)?)
-            }
+        let king_birthday = match year {
+            2010..=2022 => Some(super::date(year, 11, 11)?),
+            2023..=2026 => Some(super::date(year, 9, 29)?),
             _ => None,
         };
-        if (king_birthday).is_some() {
+        if let Some(date) = king_birthday {
             holidays.push(Holiday {
                 name: "Hari Keputeraan Sultan Kelantan".to_owned(),
-                date: (king_birthday).ok_or_else(|| Error::Calculation("Malaysia".into()))?,
+                date,
                 holiday_type: HolidayType::Regional,
                 region: Some("ktn".to_owned()),
             });
         }
-        let king_birthday_second_day = match () {
-            _ if (((2010..=2022).collect::<Vec<_>>()).contains(&(year))) => {
-                Some(super::date(year, 11, 12)?)
-            }
-            _ if (((2023..=2026).collect::<Vec<_>>()).contains(&(year))) => {
-                Some(super::date(year, 9, 30)?)
-            }
+        let king_birthday_second_day = match year {
+            2010..=2022 => Some(super::date(year, 11, 12)?),
+            2023..=2026 => Some(super::date(year, 9, 30)?),
             _ => None,
         };
-        if (king_birthday_second_day).is_some() {
+        if let Some(date) = king_birthday_second_day {
             holidays.push(Holiday {
                 name: "Hari Keputeraan Sultan Kelantan Hari Kedua".to_owned(),
-                date: (king_birthday_second_day)
-                    .ok_or_else(|| Error::Calculation("Malaysia".into()))?,
+                date,
                 holiday_type: HolidayType::Regional,
                 region: Some("ktn".to_owned()),
             });
@@ -919,8 +910,8 @@ impl Rules<'_> {
         .and_then(|values| values.first())
         .cloned()
         .unwrap_or_default();
-        Ok(if !(date.clone()).is_empty() {
-            Some(parse_date(&(format!("{}-{}", year, date.clone())))?)
+        Ok(if !date.is_empty() {
+            Some(parse_date(&(format!("{}-{}", year, date)))?)
         } else {
             None
         })
@@ -939,8 +930,8 @@ impl Rules<'_> {
         .and_then(|values| values.first())
         .cloned()
         .unwrap_or_default();
-        Ok(if !(date.clone()).is_empty() {
-            Some(parse_date(&(format!("{}-{}", year, date.clone())))?)
+        Ok(if !date.is_empty() {
+            Some(parse_date(&(format!("{}-{}", year, date)))?)
         } else {
             None
         })
@@ -959,8 +950,8 @@ impl Rules<'_> {
         .and_then(|values| values.first())
         .cloned()
         .unwrap_or_default();
-        Ok(if !(date.clone()).is_empty() {
-            Some(parse_date(&(format!("{}-{}", year, date.clone())))?)
+        Ok(if !date.is_empty() {
+            Some(parse_date(&(format!("{}-{}", year, date)))?)
         } else {
             None
         })

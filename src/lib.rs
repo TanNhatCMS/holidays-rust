@@ -57,7 +57,7 @@ pub struct Holiday {
     pub region: Option<String>,
 }
 
-/// A group of nearby holidays, following the PHP package's grouping semantics.
+/// A group of nearby holidays and the inclusive span between them.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LongWeekend {
@@ -130,7 +130,7 @@ impl Holidays {
     ///
     /// # Errors
     /// Returns [`Error::InvalidRegion`] when a regional calendar rejects the code.
-    /// Countries without regional calendars ignore this setting, like PHP.
+    /// Countries without regional calendars ignore this setting.
     pub fn region(mut self, region: &str) -> Result<Self, Error> {
         let regions = self.regions();
         if !regions.is_empty() && !regions.iter().any(|r| r == region) {
@@ -243,7 +243,7 @@ impl Holidays {
 
     /// Group consecutive holidays separated by at most `minimum_days` days.
     /// Only groups with at least two holidays and a sufficient inclusive span remain.
-    /// This reproduces PHP; it does not calculate intervening working days off.
+    /// This does not calculate intervening working days off.
     pub fn get_long_weekends(&self, minimum_days: i64) -> Result<Vec<LongWeekend>, Error> {
         let mut groups: Vec<Vec<Holiday>> = Vec::new();
         for holiday in self.get()? {

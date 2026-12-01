@@ -19,25 +19,23 @@ impl Rules<'_> {
             ("Boxing Day".to_owned(), super::date(year, 12, 26)?),
         ]);
         let mut result = vec![];
-        for (name, date) in holidays.clone() {
+        for (name, date) in holidays {
             let observed_day = match () {
-                _ if (name.clone()) == "Day after New Year's Day" => {
-                    self.second_of_january(year)?
-                }
-                _ if (name.clone()) == "Christmas Day" => observed_christmas_day(date),
-                _ if (name.clone()) == "Boxing Day" => observed_boxing_day(date),
+                _ if name == "Day after New Year's Day" => self.second_of_january(year)?,
+                _ if name == "Christmas Day" => observed_christmas_day(date),
+                _ if name == "Boxing Day" => observed_boxing_day(date),
                 _ => weekend_to_next_monday(date),
             };
             if (observed_day).is_some() {
                 result.push(Holiday {
-                    name: format!("{} (Mondayisation)", name.clone()),
+                    name: format!("{} (Mondayisation)", name),
                     date: (observed_day).ok_or_else(|| Error::Calculation("NewZealand".into()))?,
                     holiday_type: HolidayType::National,
                     region: None,
                 });
             } else {
                 result.push(Holiday {
-                    name: name.clone(),
+                    name,
                     date,
                     holiday_type: HolidayType::National,
                     region: None,
@@ -67,7 +65,7 @@ impl Rules<'_> {
                 region: None,
             },
             Holiday {
-                name: sovereign_title.clone(),
+                name: sovereign_title,
                 date: sovereign_monday,
                 holiday_type: HolidayType::National,
                 region: None,
@@ -146,9 +144,9 @@ impl Rules<'_> {
             (2051, "2051-06-30".to_owned()),
             (2052, "2052-06-21".to_owned()),
         ]);
-        Ok(if (matariki_dates.clone()).contains_key(&(year)) {
+        Ok(if matariki_dates.contains_key(&year) {
             Some(parse_date(
-                &((matariki_dates.clone())
+                &(matariki_dates
                     .get(&(year))
                     .cloned()
                     .ok_or_else(|| Error::Calculation("NewZealand".into()))?),

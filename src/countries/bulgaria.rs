@@ -8,7 +8,7 @@ impl Rules<'_> {
         Ok([
             fixed_holidays.clone(),
             if year >= 2017 {
-                self.substitute_holidays(fixed_holidays.clone())?
+                self.substitute_holidays(fixed_holidays)?
             } else {
                 Vec::new()
             },
@@ -53,31 +53,28 @@ impl Rules<'_> {
         mut fixed_holidays: Vec<Holiday>,
     ) -> Result<Vec<Holiday>, Error> {
         fixed_holidays.sort_by_key(|h| h.date);
-        let holiday_dates = (fixed_holidays.clone())
-            .into_iter()
-            .map(|holiday| -> Result<_, Error> { Ok(((holiday.clone()).date).to_string()) })
-            .collect::<Result<Vec<_>, Error>>()?;
+        let holiday_dates: Vec<_> = fixed_holidays.iter().map(|holiday| holiday.date).collect();
         let mut used_dates = vec![];
         let mut substitutes = vec![];
-        for holiday in fixed_holidays.clone() {
-            if !(date_is((holiday.clone()).date, "weekend")) {
+        for holiday in fixed_holidays {
+            if !date_is(holiday.date, "weekend") {
                 continue;
             }
-            let mut substitute_date = ((holiday.clone()).date) + Duration::days(i64::from(1));
-            while ((date_is(substitute_date, "weekend"))
-                || ((holiday_dates.clone()).contains(&((substitute_date).to_string()))))
-                || ((used_dates.clone()).contains(&((substitute_date).to_string())))
+            let mut substitute_date = holiday.date + Duration::days(1);
+            while date_is(substitute_date, "weekend")
+                || holiday_dates.contains(&substitute_date)
+                || used_dates.contains(&substitute_date)
             {
-                substitute_date += Duration::days(i64::from(1));
+                substitute_date += Duration::days(1);
             }
-            used_dates.push((substitute_date).to_string());
+            used_dates.push(substitute_date);
             substitutes.push(Holiday {
-                name: format!("{} (неприсъствен ден)", (holiday.clone()).name.clone()),
+                name: format!("{} (неприсъствен ден)", holiday.name),
                 date: substitute_date,
                 holiday_type: HolidayType::National,
                 region: None,
             });
         }
-        Ok(substitutes.clone())
+        Ok(substitutes)
     }
 }

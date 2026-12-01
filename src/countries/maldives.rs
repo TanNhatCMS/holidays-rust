@@ -90,7 +90,7 @@ impl Rules<'_> {
             convert_periods(
                 "Eid al-Adha".to_owned(),
                 year,
-                (eid_al_adha.clone())
+                eid_al_adha
                     .first()
                     .cloned()
                     .ok_or_else(|| Error::Calculation("Maldives".into()))?,
@@ -102,7 +102,7 @@ impl Rules<'_> {
             convert_periods(
                 "Eid al-Fitr".to_owned(),
                 year,
-                (eid_al_fitr.clone())
+                eid_al_fitr
                     .first()
                     .cloned()
                     .ok_or_else(|| Error::Calculation("Maldives".into()))?,
@@ -113,13 +113,13 @@ impl Rules<'_> {
             ),
         ]
         .concat();
-        if ((eid_al_adha.clone()).len() as i32) > (1) {
+        if eid_al_adha.len() > 1 {
             holidays = [
                 holidays.clone(),
                 convert_periods(
                     "2. Eid al-Adha".to_owned(),
                     year,
-                    (eid_al_adha.clone())
+                    eid_al_adha
                         .get(1_usize)
                         .cloned()
                         .ok_or_else(|| Error::Calculation("Maldives".into()))?,
@@ -131,13 +131,13 @@ impl Rules<'_> {
             ]
             .concat();
         }
-        if ((eid_al_fitr.clone()).len() as i32) > (1) {
+        if eid_al_fitr.len() > 1 {
             holidays = [
                 holidays.clone(),
                 convert_periods(
                     "2. Eid al-Fitr".to_owned(),
                     year,
-                    (eid_al_fitr.clone())
+                    eid_al_fitr
                         .get(1_usize)
                         .cloned()
                         .ok_or_else(|| Error::Calculation("Maldives".into()))?,
@@ -149,6 +149,6 @@ impl Rules<'_> {
             ]
             .concat();
         }
-        Ok(holidays.clone())
+        Ok(holidays)
     }
 }

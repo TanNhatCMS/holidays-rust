@@ -20,7 +20,7 @@ impl Rules<'_> {
             ("Day of Goodwill".to_owned(), super::date(year, 12, 26)?),
         ]);
         let mut result = vec![];
-        for (name, date) in holidays.clone() {
+        for (name, date) in holidays {
             result.push(Holiday {
                 name: name.clone(),
                 date,
@@ -30,7 +30,7 @@ impl Rules<'_> {
             let observed_day = sunday_to_next_monday(date);
             if (observed_day).is_some() {
                 result.push(Holiday {
-                    name: format!("{} Observed", name.clone()),
+                    name: format!("{} Observed", name),
                     date: (observed_day).ok_or_else(|| Error::Calculation("SouthAfrica".into()))?,
                     holiday_type: HolidayType::National,
                     region: None,

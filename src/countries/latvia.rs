@@ -108,12 +108,10 @@ impl Rules<'_> {
             ),
         ]);
         let mut result = vec![];
-        for (name, date) in holidays.clone() {
+        for (name, date) in holidays {
             let observed_day = weekend_to_next_monday(date);
             if (observed_day).is_some() {
-                if (name.clone())
-                    == "Latvijas Republikas Neatkarības deklarācijas pasludināšanas diena"
-                {
+                if name == "Latvijas Republikas Neatkarības deklarācijas pasludināšanas diena" {
                     result.push(Holiday {
                         name: "Pārceltā 4. maija brīvdiena".to_owned(),
                         date: (observed_day).ok_or_else(|| Error::Calculation("Latvia".into()))?,
@@ -121,7 +119,7 @@ impl Rules<'_> {
                         region: None,
                     });
                 }
-                if (name.clone()) == "Latvijas Republikas proklamēšanas diena" {
+                if name == "Latvijas Republikas proklamēšanas diena" {
                     result.push(Holiday {
                         name: "Pārceltā 18. novembra brīvdiena".to_owned(),
                         date: (observed_day).ok_or_else(|| Error::Calculation("Latvia".into()))?,

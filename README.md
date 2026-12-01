@@ -19,7 +19,12 @@ assert_eq!(holidays[0].holiday_type, HolidayType::National);
 # }
 ```
 
-This is a native Rust port of [spatie/holidays](https://github.com/spatie/holidays). It contains all 104 country implementations, 105 registered codes, regional rules and 50 translation files from the PHP reference. Calculated dates remain calculations; bounded source calendars retain their original data and supported-year limits. PHP and system ICU are not runtime requirements.
+This package is based on [spatie/holidays](https://github.com/spatie/holidays).
+
+- 104 country calendars, with 105 registered country codes.
+- Regional calendars and 50 translation files.
+- Calculated dates and bounded source calendars with explicit supported-year limits.
+- No PHP or system ICU runtime requirement.
 
 ## Support us
 

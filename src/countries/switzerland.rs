@@ -325,14 +325,14 @@ impl Rules<'_> {
                 vec![]
             }
         };
-        let regional_holiday_data = (regionally_different_holidays.clone())
+        let regional_holiday_data = regionally_different_holidays
             .into_iter()
-            .filter(|(key, _)| (current_region.clone()).contains(&(key.clone())))
+            .filter(|(key, _)| current_region.contains(key))
             .collect::<IndexMap<String, Date>>();
         let mut regional_holidays = vec![];
-        for (name, date) in regional_holiday_data.clone() {
+        for (name, date) in regional_holiday_data {
             regional_holidays.push(Holiday {
-                name: name.clone(),
+                name,
                 date,
                 holiday_type: HolidayType::Regional,
                 region: Some(self._region.to_owned()),
@@ -368,7 +368,7 @@ impl Rules<'_> {
                 region: Some(self._region.to_owned()),
             });
         }
-        Ok([regional_holidays.clone(), shared_holidays.clone()].concat())
+        Ok([regional_holidays.clone(), shared_holidays].concat())
     }
     pub(super) fn all_holidays(&self, year: i32) -> Result<Vec<Holiday>, Error> {
         if !(self._region.to_owned()).is_empty() {

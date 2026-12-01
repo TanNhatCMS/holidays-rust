@@ -61,7 +61,7 @@ impl Rules<'_> {
         let megalo_savvato = (orthodox_easter) + Duration::days(i64::from(-(1)));
         let deutera_pasha = (orthodox_easter) + Duration::days(i64::from(1));
         let mut protomagia = super::date(year, 5, 1)?;
-        let move_protomagia = vec![
+        let move_protomagia = [
             megali_tetarti,
             megali_pempti,
             megali_paraskevi,
@@ -69,7 +69,7 @@ impl Rules<'_> {
             orthodox_easter,
             deutera_pasha,
         ];
-        if (move_protomagia.clone()).contains(&(protomagia)) {
+        if move_protomagia.contains(&protomagia) {
             protomagia = (orthodox_easter) + Duration::days(i64::from(2));
         }
         if date_is(protomagia, "sunday") {

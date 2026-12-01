@@ -78,11 +78,11 @@ impl Rules<'_> {
             ("2. svátek vánoční".to_owned(), ("12-26".to_owned(), true)),
         ]);
         let mut filtered_holidays = vec![];
-        for (name, holiday) in holidays.clone() {
-            if (holiday.clone()).1 {
+        for (name, holiday) in holidays {
+            if holiday.1 {
                 filtered_holidays.push(Holiday {
-                    name: name.clone(),
-                    date: parse_date(&(format!("{}-{}", year, (holiday.clone()).0)))?,
+                    name,
+                    date: parse_date(&format!("{}-{}", year, holiday.0))?,
                     holiday_type: HolidayType::National,
                     region: None,
                 });
@@ -103,10 +103,10 @@ impl Rules<'_> {
             ),
         ]);
         let mut result = vec![];
-        for (name, variable_holiday) in variable_holidays.clone() {
+        for (name, variable_holiday) in variable_holidays {
             if variable_holiday.1 {
                 result.push(Holiday {
-                    name: name.clone(),
+                    name,
                     date: variable_holiday.0,
                     holiday_type: HolidayType::National,
                     region: None,

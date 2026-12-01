@@ -924,7 +924,7 @@ impl Rules<'_> {
                     region: None,
                 },
             ],
-            religious_holidays.clone(),
+            religious_holidays,
             self.other_holidays(year)?,
         ]
         .concat())
@@ -1230,7 +1230,7 @@ impl Rules<'_> {
             convert_periods(
                 "Milad un-Nabi/Id-e-Milad".to_owned(),
                 year,
-                (milad_holidays.clone())
+                milad_holidays
                     .first()
                     .cloned()
                     .ok_or_else(|| Error::Calculation("India".into()))?,
@@ -1242,7 +1242,7 @@ impl Rules<'_> {
             convert_periods(
                 "Muharram/Ashura".to_owned(),
                 year,
-                (ashura.clone())
+                ashura
                     .first()
                     .cloned()
                     .ok_or_else(|| Error::Calculation("India".into()))?,
@@ -1254,7 +1254,7 @@ impl Rules<'_> {
             convert_periods(
                 "Bakrid/Eid ul-Adha".to_owned(),
                 year,
-                (bakrid_holidays.clone())
+                bakrid_holidays
                     .first()
                     .cloned()
                     .ok_or_else(|| Error::Calculation("India".into()))?,
@@ -1266,7 +1266,7 @@ impl Rules<'_> {
             convert_periods(
                 "Ramzan Id\\/Eid-ul-Fitar".to_owned(),
                 year,
-                (ramzan_id_holidays.clone())
+                ramzan_id_holidays
                     .first()
                     .cloned()
                     .ok_or_else(|| Error::Calculation("India".into()))?,
@@ -1277,13 +1277,13 @@ impl Rules<'_> {
             ),
         ]
         .concat();
-        if ((milad_holidays.clone()).len() as i32) > (1) {
+        if milad_holidays.len() > 1 {
             holidays = [
                 holidays.clone(),
                 convert_periods(
                     "2. Milad un-Nabi/Id-e-Milad".to_owned(),
                     year,
-                    (milad_holidays.clone())
+                    milad_holidays
                         .get(1_usize)
                         .cloned()
                         .ok_or_else(|| Error::Calculation("India".into()))?,
@@ -1295,13 +1295,13 @@ impl Rules<'_> {
             ]
             .concat();
         }
-        if ((ashura.clone()).len() as i32) > (1) {
+        if ashura.len() > 1 {
             holidays = [
                 holidays.clone(),
                 convert_periods(
                     "2. Muharram/Ashura".to_owned(),
                     year,
-                    (ashura.clone())
+                    ashura
                         .get(1_usize)
                         .cloned()
                         .ok_or_else(|| Error::Calculation("India".into()))?,
@@ -1313,13 +1313,13 @@ impl Rules<'_> {
             ]
             .concat();
         }
-        if ((bakrid_holidays.clone()).len() as i32) > (1) {
+        if bakrid_holidays.len() > 1 {
             holidays = [
                 holidays.clone(),
                 convert_periods(
                     "2. Bakrid/Eid ul-Adha".to_owned(),
                     year,
-                    (bakrid_holidays.clone())
+                    bakrid_holidays
                         .get(1_usize)
                         .cloned()
                         .ok_or_else(|| Error::Calculation("India".into()))?,
@@ -1331,13 +1331,13 @@ impl Rules<'_> {
             ]
             .concat();
         }
-        if ((ramzan_id_holidays.clone()).len() as i32) > (1) {
+        if ramzan_id_holidays.len() > 1 {
             holidays = [
                 holidays.clone(),
                 convert_periods(
                     "2. Ramzan Id\\/Eid-ul-Fitar".to_owned(),
                     year,
-                    (ramzan_id_holidays.clone())
+                    ramzan_id_holidays
                         .get(1_usize)
                         .cloned()
                         .ok_or_else(|| Error::Calculation("India".into()))?,
@@ -1349,6 +1349,6 @@ impl Rules<'_> {
             ]
             .concat();
         }
-        Ok(holidays.clone())
+        Ok(holidays)
     }
 }

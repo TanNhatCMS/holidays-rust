@@ -60,7 +60,7 @@ impl Rules<'_> {
                     region: None,
                 },
                 Holiday {
-                    name: name.clone(),
+                    name,
                     date: second_friday,
                     holiday_type: HolidayType::National,
                     region: None,
@@ -69,7 +69,7 @@ impl Rules<'_> {
         }
         if (year) >= (1998) {
             return Ok(vec![Holiday {
-                name: name.clone(),
+                name,
                 date: parse_date(&(format!("{}-01-10", year)))?,
                 holiday_type: HolidayType::National,
                 region: None,
@@ -385,7 +385,7 @@ impl Rules<'_> {
         prefix: String,
     ) -> Result<Vec<Holiday>, Error> {
         let mut holidays = vec![];
-        for range in (1..=day).collect::<Vec<_>>() {
+        for range in 1..=day {
             holidays.push(Holiday {
                 name: format!("{}{} - Jour {}", prefix.clone(), label.clone(), range),
                 date: (holiday) + Duration::days(i64::from((range) - (1))),

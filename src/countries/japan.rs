@@ -174,25 +174,20 @@ impl Rules<'_> {
         &self,
         mut holidays: Vec<Holiday>,
     ) -> Result<Vec<Holiday>, Error> {
-        let mut occupied_dates = (holidays.clone())
-            .into_iter()
-            .map(|holiday| -> Result<_, Error> { Ok(((holiday.clone()).date).to_string()) })
-            .collect::<Result<Vec<_>, Error>>()?;
+        let mut occupied_dates: Vec<_> = holidays.iter().map(|holiday| holiday.date).collect();
         let mut additional_holidays = vec![];
-        for holiday in holidays.clone() {
-            let day_between = ((holiday.clone()).date) + Duration::days(i64::from(1));
+        for holiday in &holidays {
+            let day_between = holiday.date + Duration::days(1);
             if date_is(day_between, "sunday") {
                 continue;
             }
-            if (occupied_dates.clone()).contains(&((day_between).to_string())) {
+            if occupied_dates.contains(&day_between) {
                 continue;
             }
-            if !((occupied_dates.clone())
-                .contains(&(((day_between) + Duration::days(i64::from(1))).to_string())))
-            {
+            if !occupied_dates.contains(&(day_between + Duration::days(1))) {
                 continue;
             }
-            occupied_dates.push((day_between).to_string());
+            occupied_dates.push(day_between);
             additional_holidays.push(Holiday {
                 name: "国民の休日".to_owned(),
                 date: day_between,
@@ -201,15 +196,15 @@ impl Rules<'_> {
             });
         }
         holidays.sort_by_key(|h| h.date);
-        for holiday in holidays.clone() {
-            if !(date_is((holiday.clone()).date, "sunday")) {
+        for holiday in holidays {
+            if !date_is(holiday.date, "sunday") {
                 continue;
             }
-            let mut substitute_date = ((holiday.clone()).date) + Duration::days(i64::from(1));
-            while (occupied_dates.clone()).contains(&((substitute_date).to_string())) {
-                substitute_date += Duration::days(i64::from(1));
+            let mut substitute_date = holiday.date + Duration::days(1);
+            while occupied_dates.contains(&substitute_date) {
+                substitute_date += Duration::days(1);
             }
-            occupied_dates.push((substitute_date).to_string());
+            occupied_dates.push(substitute_date);
             additional_holidays.push(Holiday {
                 name: "振替休日".to_owned(),
                 date: substitute_date,
@@ -217,6 +212,6 @@ impl Rules<'_> {
                 region: None,
             });
         }
-        Ok(additional_holidays.clone())
+        Ok(additional_holidays)
     }
 }

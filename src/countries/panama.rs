@@ -76,7 +76,7 @@ impl Rules<'_> {
         Ok([
             fixed_holidays.clone(),
             self.variable_holidays(year)?,
-            self.calculate_bridge_days(fixed_holidays.clone())?,
+            self.calculate_bridge_days(fixed_holidays)?,
         ]
         .concat())
     }
@@ -132,11 +132,11 @@ impl Rules<'_> {
         fixed_holidays: Vec<Holiday>,
     ) -> Result<Vec<Holiday>, Error> {
         let mut bridge_days = vec![];
-        for holiday in fixed_holidays.clone() {
-            let date = (holiday.clone()).date;
+        for holiday in fixed_holidays {
+            let date = holiday.date;
             if date_is(date, "sunday") {
                 bridge_days.push(Holiday {
-                    name: ((holiday.clone()).name.clone()) + " (Puente)",
+                    name: holiday.name + " (Puente)",
                     date: (date) + Duration::days(i64::from(1)),
                     holiday_type: HolidayType::National,
                     region: None,

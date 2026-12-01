@@ -84,7 +84,7 @@ impl Rules<'_> {
         ])
     }
     pub(super) fn observed(&self, date_string: String) -> Result<Date, Error> {
-        let date = parse_date(&(date_string.clone()))?;
+        let date = parse_date(&date_string)?;
         Ok(match () {
             _ if ((date).weekday().num_days_from_sunday() as i32) == (6) => {
                 (date) + Duration::days(i64::from(-(1)))

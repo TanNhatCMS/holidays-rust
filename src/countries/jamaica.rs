@@ -16,23 +16,23 @@ impl Rules<'_> {
             ("Boxing Day".to_owned(), super::date(year, 12, 26)?),
         ]);
         let mut result = vec![];
-        for (name, date) in holidays.clone() {
+        for (name, date) in holidays {
             let observed_day = match () {
-                _ if (name.clone()) == "Labour Day" || (name.clone()) == "Boxing Day" => {
+                _ if name == "Labour Day" || name == "Boxing Day" => {
                     self.observed(name.clone(), date, year)?
                 }
                 _ => sunday_to_next_monday(date),
             };
             if (observed_day).is_some() {
                 result.push(Holiday {
-                    name: format!("{} Observed", name.clone()),
+                    name: format!("{} Observed", name),
                     date: (observed_day).ok_or_else(|| Error::Calculation("Jamaica".into()))?,
                     holiday_type: HolidayType::National,
                     region: None,
                 });
             } else {
                 result.push(Holiday {
-                    name: name.clone(),
+                    name,
                     date,
                     holiday_type: HolidayType::National,
                     region: None,
@@ -77,10 +77,10 @@ impl Rules<'_> {
         _year: i32,
     ) -> Result<Option<Date>, Error> {
         let holiday = date;
-        if ((name.clone()) == "Labour Day") && (date_is(holiday, "saturday")) {
+        if (name == "Labour Day") && (date_is(holiday, "saturday")) {
             return Ok(Some(date_next(holiday, "monday".to_owned())?));
         }
-        if ((name.clone()) == "Boxing Day") && (date_is(holiday, "monday")) {
+        if (name == "Boxing Day") && (date_is(holiday, "monday")) {
             return Ok(Some(date_next(holiday, "tuesday".to_owned())?));
         }
         Ok(None)

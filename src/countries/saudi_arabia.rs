@@ -104,7 +104,7 @@ impl Rules<'_> {
                 convert_periods(
                     "Eid al-Fitr Holiday".to_owned(),
                     year,
-                    period.clone(),
+                    period,
                     HolidayType::Religious,
                     "Day".to_owned(),
                     String::new(),
@@ -119,7 +119,7 @@ impl Rules<'_> {
                 convert_periods(
                     "Eid al-Adha Holiday".to_owned(),
                     year,
-                    period.clone(),
+                    period,
                     HolidayType::Religious,
                     "Day".to_owned(),
                     String::new(),
@@ -128,6 +128,6 @@ impl Rules<'_> {
             ]
             .concat();
         }
-        Ok(holidays.clone())
+        Ok(holidays)
     }
 }

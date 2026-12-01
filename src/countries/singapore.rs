@@ -133,30 +133,27 @@ impl Rules<'_> {
                 region: None,
             },
         ];
-        Ok([holidays.clone(), self.observed_holidays(holidays.clone())?].concat())
+        Ok([holidays.clone(), self.observed_holidays(holidays)?].concat())
     }
     pub(super) fn observed_holidays(&self, holidays: Vec<Holiday>) -> Result<Vec<Holiday>, Error> {
-        let mut occupied_dates = (holidays.clone())
-            .into_iter()
-            .map(|holiday| -> Result<_, Error> { Ok(((holiday.clone()).date).to_string()) })
-            .collect::<Result<Vec<_>, Error>>()?;
+        let mut occupied_dates: Vec<_> = holidays.iter().map(|holiday| holiday.date).collect();
         let mut observed_holidays = vec![];
-        for holiday in holidays.clone() {
-            if !(date_is((holiday.clone()).date, "sunday")) {
+        for holiday in holidays {
+            if !date_is(holiday.date, "sunday") {
                 continue;
             }
-            let mut observed_date = ((holiday.clone()).date) + Duration::days(i64::from(1));
-            while (occupied_dates.clone()).contains(&((observed_date).to_string())) {
-                observed_date += Duration::days(i64::from(1));
+            let mut observed_date = holiday.date + Duration::days(1);
+            while occupied_dates.contains(&observed_date) {
+                observed_date += Duration::days(1);
             }
-            occupied_dates.push((observed_date).to_string());
+            occupied_dates.push(observed_date);
             observed_holidays.push(Holiday {
-                name: format!("{} (observed)", (holiday.clone()).name.clone()),
+                name: format!("{} (observed)", holiday.name),
                 date: observed_date,
                 holiday_type: HolidayType::Observed,
                 region: None,
             });
         }
-        Ok(observed_holidays.clone())
+        Ok(observed_holidays)
     }
 }

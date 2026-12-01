@@ -121,11 +121,11 @@ impl Rules<'_> {
                             "Día de Andalucía".to_owned(),
                             super::date(year, 2, 28)?,
                         )]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    fiesta_trabajo.clone(),
+                    fiesta_trabajo,
                 ),
-                navidad.clone(),
+                navidad,
             ),
             _ if self._region == "es-ar" => union(
                 union(
@@ -134,21 +134,21 @@ impl Rules<'_> {
                             "Lunes siguiente a San Jorge, Día de Aragón".to_owned(),
                             super::date(year, 4, 23)?,
                         )]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    fiesta_trabajo.clone(),
+                    fiesta_trabajo,
                 ),
-                navidad.clone(),
+                navidad,
             ),
             _ if self._region == "es-as" => union(
                 union(
                     union(
                         IndexMap::from([("Día de Asturias".to_owned(), super::date(year, 9, 8)?)]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    fiesta_trabajo.clone(),
+                    fiesta_trabajo,
                 ),
-                navidad.clone(),
+                navidad,
             ),
             _ if self._region == "es-cb" => union(
                 union(
@@ -159,9 +159,9 @@ impl Rules<'_> {
                         ),
                         ("La Bien Aparecida".to_owned(), super::date(year, 9, 15)?),
                     ]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                navidad.clone(),
+                navidad,
             ),
             _ if self._region == "es-ce" => union(
                 IndexMap::from([
@@ -175,7 +175,7 @@ impl Rules<'_> {
                     ),
                     ("Día de Ceuta".to_owned(), super::date(year, 9, 2)?),
                 ]),
-                jueves_santo.clone(),
+                jueves_santo,
             ),
             _ if self._region == "es-cl" => union(
                 union(
@@ -184,11 +184,11 @@ impl Rules<'_> {
                             "Día de Castilla y León".to_owned(),
                             super::date(year, 4, 23)?,
                         )]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    fiesta_trabajo.clone(),
+                    fiesta_trabajo,
                 ),
-                navidad.clone(),
+                navidad,
             ),
             _ if self._region == "es-cm" => union(
                 union(
@@ -199,26 +199,26 @@ impl Rules<'_> {
                         ),
                         ("Corpus Christi".to_owned(), super::date(year, 6, 16)?),
                     ]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                navidad.clone(),
+                navidad,
             ),
             _ if self._region == "es-cn" => union(
                 union(
                     IndexMap::from([("Día de Canarias".to_owned(), super::date(year, 5, 30)?)]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                navidad.clone(),
+                navidad,
             ),
             _ if self._region == "es-ct" => union(
                 union(
                     union(
                         IndexMap::from([("Pascua Granada".to_owned(), super::date(year, 6, 6)?)]),
-                        lunes_pascua.clone(),
+                        lunes_pascua,
                     ),
-                    san_juan.clone(),
+                    san_juan,
                 ),
-                navidad.clone(),
+                navidad,
             ),
             _ if self._region == "es-ex" => union(
                 union(
@@ -227,11 +227,11 @@ impl Rules<'_> {
                             "Día de Extremadura".to_owned(),
                             super::date(year, 9, 8)?,
                         )]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    fiesta_trabajo.clone(),
+                    fiesta_trabajo,
                 ),
-                navidad.clone(),
+                navidad,
             ),
             _ if self._region == "es-ga" => union(
                 union(
@@ -245,9 +245,9 @@ impl Rules<'_> {
                             super::date(year, 7, 25)?,
                         ),
                     ]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                san_juan.clone(),
+                san_juan,
             ),
             _ if self._region == "es-ib" => union(
                 union(
@@ -256,11 +256,11 @@ impl Rules<'_> {
                             "Día de les Illes Balears".to_owned(),
                             super::date(year, 3, 1)?,
                         )]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    lunes_pascua.clone(),
+                    lunes_pascua,
                 ),
-                navidad.clone(),
+                navidad,
             ),
             _ if self._region == "es-mc" => union(
                 union(
@@ -269,11 +269,11 @@ impl Rules<'_> {
                             "Día de la Región de Murcia".to_owned(),
                             super::date(year, 6, 9)?,
                         )]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    fiesta_trabajo.clone(),
+                    fiesta_trabajo,
                 ),
-                navidad.clone(),
+                navidad,
             ),
             _ if self._region == "es-md" => union(
                 union(
@@ -282,11 +282,11 @@ impl Rules<'_> {
                             "Fiesta de la Comunidad de Madrid".to_owned(),
                             super::date(year, 5, 2)?,
                         )]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    santiago_apostol.clone(),
+                    santiago_apostol,
                 ),
-                navidad.clone(),
+                navidad,
             ),
             _ if self._region == "es-ml" => union(
                 union(
@@ -300,16 +300,13 @@ impl Rules<'_> {
                             super::date(year, 7, 11)?,
                         ),
                     ]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                navidad.clone(),
+                navidad,
             ),
             _ if self._region == "es-nc" => union(
-                union(
-                    union(jueves_santo.clone(), lunes_pascua.clone()),
-                    santiago_apostol.clone(),
-                ),
-                navidad.clone(),
+                union(union(jueves_santo, lunes_pascua), santiago_apostol),
+                navidad,
             ),
             _ if self._region == "es-pv" => union(
                 union(
@@ -318,21 +315,21 @@ impl Rules<'_> {
                             "V Centenario de la Primera Vuelta al Mundo".to_owned(),
                             super::date(year, 9, 6)?,
                         )]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    lunes_pascua.clone(),
+                    lunes_pascua,
                 ),
-                santiago_apostol.clone(),
+                santiago_apostol,
             ),
             _ if self._region == "es-ri" => union(
                 union(
                     union(
                         IndexMap::from([("Día de La Rioja".to_owned(), super::date(year, 6, 9)?)]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    lunes_pascua.clone(),
+                    lunes_pascua,
                 ),
-                navidad.clone(),
+                navidad,
             ),
             _ if self._region == "es-vc" => union(
                 union(
@@ -344,11 +341,11 @@ impl Rules<'_> {
                             ),
                             ("San José".to_owned(), super::date(year, 3, 19)?),
                         ]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    lunes_pascua.clone(),
+                    lunes_pascua,
                 ),
-                san_juan.clone(),
+                san_juan,
             ),
             _ if self._region == (String::new()) => IndexMap::new(),
             _ => return Err(Error::UnsupportedYear),
@@ -373,9 +370,9 @@ impl Rules<'_> {
             _ if self._region == "es-an" => union(
                 union(
                     IndexMap::from([("Día de Andalucía".to_owned(), super::date(year, 2, 28)?)]),
-                    ano_nuevo.clone(),
+                    ano_nuevo,
                 ),
-                jueve_santo.clone(),
+                jueve_santo,
             ),
             _ if self._region == "es-ar" => union(
                 union(
@@ -383,16 +380,16 @@ impl Rules<'_> {
                         "Lunes siguiente a San Jorge, Día de Aragón".to_owned(),
                         super::date(year, 4, 24)?,
                     )]),
-                    ano_nuevo.clone(),
+                    ano_nuevo,
                 ),
-                jueve_santo.clone(),
+                jueve_santo,
             ),
             _ if self._region == "es-as" => union(
                 union(
                     IndexMap::from([("Día de Asturias".to_owned(), super::date(year, 9, 8)?)]),
-                    ano_nuevo.clone(),
+                    ano_nuevo,
                 ),
-                jueve_santo.clone(),
+                jueve_santo,
             ),
             _ if self._region == "es-cb" => union(
                 IndexMap::from([
@@ -402,7 +399,7 @@ impl Rules<'_> {
                     ),
                     ("La Bien Aparecida".to_owned(), super::date(year, 9, 15)?),
                 ]),
-                jueve_santo.clone(),
+                jueve_santo,
             ),
             _ if self._region == "es-ce" => union(
                 union(
@@ -413,14 +410,11 @@ impl Rules<'_> {
                         ),
                         ("Día de Ceuta".to_owned(), super::date(year, 9, 2)?),
                     ]),
-                    jueve_santo.clone(),
+                    jueve_santo,
                 ),
-                fiesta_sacrificio.clone(),
+                fiesta_sacrificio,
             ),
-            _ if self._region == "es-cl" => union(
-                union(ano_nuevo.clone(), jueve_santo.clone()),
-                santiago_apostol.clone(),
-            ),
+            _ if self._region == "es-cl" => union(union(ano_nuevo, jueve_santo), santiago_apostol),
             _ if self._region == "es-cm" => union(
                 IndexMap::from([
                     (
@@ -429,11 +423,11 @@ impl Rules<'_> {
                     ),
                     ("Corpus Christi".to_owned(), super::date(year, 6, 8)?),
                 ]),
-                jueve_santo.clone(),
+                jueve_santo,
             ),
             _ if self._region == "es-cn" => union(
                 IndexMap::from([("Día de Canarias".to_owned(), super::date(year, 5, 30)?)]),
-                jueve_santo.clone(),
+                jueve_santo,
             ),
             _ if self._region == "es-ct" => union(
                 union(
@@ -444,16 +438,16 @@ impl Rules<'_> {
                         ),
                         ("San Esteban".to_owned(), super::date(year, 12, 26)?),
                     ]),
-                    lunes_pascua.clone(),
+                    lunes_pascua,
                 ),
-                san_juan.clone(),
+                san_juan,
             ),
             _ if self._region == "es-ex" => union(
                 IndexMap::from([
                     ("Carnaval".to_owned(), super::date(year, 2, 13)?),
                     ("Día de Extremadura".to_owned(), super::date(year, 9, 8)?),
                 ]),
-                jueve_santo.clone(),
+                jueve_santo,
             ),
             _ if self._region == "es-ga" => union(
                 IndexMap::from([
@@ -466,14 +460,14 @@ impl Rules<'_> {
                         super::date(year, 7, 25)?,
                     ),
                 ]),
-                jueve_santo.clone(),
+                jueve_santo,
             ),
             _ if self._region == "es-ib" => union(
                 IndexMap::from([(
                     "Día de les Illes Balears".to_owned(),
                     super::date(year, 3, 1)?,
                 )]),
-                lunes_pascua.clone(),
+                lunes_pascua,
             ),
             _ if self._region == "es-mc" => union(
                 union(
@@ -481,9 +475,9 @@ impl Rules<'_> {
                         "Día de la Región de Murcia".to_owned(),
                         super::date(year, 6, 9)?,
                     )]),
-                    ano_nuevo.clone(),
+                    ano_nuevo,
                 ),
-                jueve_santo.clone(),
+                jueve_santo,
             ),
             _ if self._region == "es-md" => union(
                 IndexMap::from([
@@ -496,7 +490,7 @@ impl Rules<'_> {
                         super::date(year, 5, 2)?,
                     ),
                 ]),
-                jueve_santo.clone(),
+                jueve_santo,
             ),
             _ if self._region == "es-ml" => union(
                 union(
@@ -504,24 +498,22 @@ impl Rules<'_> {
                         "Fiesta del Eid al-Fitr".to_owned(),
                         super::date(year, 4, 21)?,
                     )]),
-                    jueve_santo.clone(),
+                    jueve_santo,
                 ),
-                fiesta_sacrificio.clone(),
+                fiesta_sacrificio,
             ),
-            _ if self._region == "es-nc" => union(
-                union(jueve_santo.clone(), lunes_pascua.clone()),
-                santiago_apostol.clone(),
-            ),
-            _ if self._region == "es-pv" => union(
-                union(jueve_santo.clone(), lunes_pascua.clone()),
-                santiago_apostol.clone(),
-            ),
+            _ if self._region == "es-nc" => {
+                union(union(jueve_santo, lunes_pascua), santiago_apostol)
+            }
+            _ if self._region == "es-pv" => {
+                union(union(jueve_santo, lunes_pascua), santiago_apostol)
+            }
             _ if self._region == "es-ri" => union(
                 union(
                     IndexMap::from([("Día de La Rioja".to_owned(), super::date(year, 6, 9)?)]),
-                    jueve_santo.clone(),
+                    jueve_santo,
                 ),
-                lunes_pascua.clone(),
+                lunes_pascua,
             ),
             _ if self._region == "es-vc" => union(
                 union(
@@ -529,9 +521,9 @@ impl Rules<'_> {
                         "Día de la Comunidad Valenciana".to_owned(),
                         super::date(year, 10, 9)?,
                     )]),
-                    lunes_pascua.clone(),
+                    lunes_pascua,
                 ),
-                san_juan.clone(),
+                san_juan,
             ),
             _ if self._region == (String::new()) => IndexMap::new(),
             _ => return Err(Error::UnsupportedYear),
@@ -557,9 +549,9 @@ impl Rules<'_> {
             _ if self._region == "es-an" => union(
                 union(
                     IndexMap::from([("Día de Andalucía".to_owned(), super::date(year, 2, 28)?)]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                inmaculada_concepcion.clone(),
+                inmaculada_concepcion,
             ),
             _ if self._region == "es-ar" => union(
                 union(
@@ -567,9 +559,9 @@ impl Rules<'_> {
                         "San Jorge / Día de Aragón".to_owned(),
                         super::date(year, 4, 23)?,
                     )]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                inmaculada_concepcion.clone(),
+                inmaculada_concepcion,
             ),
             _ if self._region == "es-as" => union(
                 union(
@@ -577,23 +569,22 @@ impl Rules<'_> {
                         "Lunes siguiente al Día de Asturias".to_owned(),
                         super::date(year, 9, 9)?,
                     )]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                inmaculada_concepcion.clone(),
+                inmaculada_concepcion,
             ),
-            _ if self._region == "es-cb" => union(
-                union(jueves_santo.clone(), lunes_pascua.clone()),
-                santiago_apostol.clone(),
-            ),
+            _ if self._region == "es-cb" => {
+                union(union(jueves_santo, lunes_pascua), santiago_apostol)
+            }
             _ if self._region == "es-ce" => union(
                 union(
                     IndexMap::from([(
                         "Nuestra Señora de África".to_owned(),
                         super::date(year, 8, 5)?,
                     )]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                fiesta_sacrificio.clone(),
+                fiesta_sacrificio,
             ),
             _ if self._region == "es-cl" => union(
                 union(
@@ -601,9 +592,9 @@ impl Rules<'_> {
                         "Fiesta de Castilla y León".to_owned(),
                         super::date(year, 4, 23)?,
                     )]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                inmaculada_concepcion.clone(),
+                inmaculada_concepcion,
             ),
             _ if self._region == "es-cm" => union(
                 IndexMap::from([
@@ -613,11 +604,11 @@ impl Rules<'_> {
                         super::date(year, 5, 31)?,
                     ),
                 ]),
-                jueves_santo.clone(),
+                jueves_santo,
             ),
             _ if self._region == "es-cn" => union(
                 IndexMap::from([("Día de Canarias".to_owned(), super::date(year, 5, 30)?)]),
-                jueves_santo.clone(),
+                jueves_santo,
             ),
             _ if self._region == "es-ct" => union(
                 union(
@@ -628,16 +619,16 @@ impl Rules<'_> {
                         ),
                         ("San Esteban".to_owned(), super::date(year, 12, 26)?),
                     ]),
-                    lunes_pascua.clone(),
+                    lunes_pascua,
                 ),
-                san_juan.clone(),
+                san_juan,
             ),
             _ if self._region == "es-ex" => union(
                 union(
                     IndexMap::from([("Carnaval".to_owned(), super::date(year, 2, 13)?)]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                inmaculada_concepcion.clone(),
+                inmaculada_concepcion,
             ),
             _ if self._region == "es-ga" => union(
                 IndexMap::from([
@@ -650,7 +641,7 @@ impl Rules<'_> {
                         super::date(year, 7, 25)?,
                     ),
                 ]),
-                jueves_santo.clone(),
+                jueves_santo,
             ),
             _ if self._region == "es-ib" => union(
                 union(
@@ -658,45 +649,42 @@ impl Rules<'_> {
                         "Día de les Illes Balears".to_owned(),
                         super::date(year, 3, 1)?,
                     )]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                lunes_pascua.clone(),
+                lunes_pascua,
             ),
-            _ if self._region == "es-mc" => union(
-                union(san_jose.clone(), jueves_santo.clone()),
-                inmaculada_concepcion.clone(),
-            ),
+            _ if self._region == "es-mc" => {
+                union(union(san_jose, jueves_santo), inmaculada_concepcion)
+            }
             _ if self._region == "es-md" => union(
                 union(
                     IndexMap::from([(
                         "Fiesta de la Comunidad de Madrid".to_owned(),
                         super::date(year, 5, 2)?,
                     )]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                santiago_apostol.clone(),
+                santiago_apostol,
             ),
             _ if self._region == "es-ml" => union(
-                union(jueves_santo.clone(), fiesta_sacrificio.clone()),
-                inmaculada_concepcion.clone(),
+                union(jueves_santo, fiesta_sacrificio),
+                inmaculada_concepcion,
             ),
-            _ if self._region == "es-nc" => union(
-                union(jueves_santo.clone(), lunes_pascua.clone()),
-                santiago_apostol.clone(),
-            ),
-            _ if self._region == "es-pv" => union(
-                union(jueves_santo.clone(), lunes_pascua.clone()),
-                santiago_apostol.clone(),
-            ),
+            _ if self._region == "es-nc" => {
+                union(union(jueves_santo, lunes_pascua), santiago_apostol)
+            }
+            _ if self._region == "es-pv" => {
+                union(union(jueves_santo, lunes_pascua), santiago_apostol)
+            }
             _ if self._region == "es-ri" => union(
                 union(
                     IndexMap::from([(
                         "Lunes siguiente al Día de La Rioja".to_owned(),
                         super::date(year, 6, 10)?,
                     )]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                lunes_pascua.clone(),
+                lunes_pascua,
             ),
             _ if self._region == "es-vc" => union(
                 union(
@@ -705,11 +693,11 @@ impl Rules<'_> {
                             "Día de la Comunidad Valenciana".to_owned(),
                             super::date(year, 10, 9)?,
                         )]),
-                        san_jose.clone(),
+                        san_jose,
                     ),
-                    lunes_pascua.clone(),
+                    lunes_pascua,
                 ),
-                san_juan.clone(),
+                san_juan,
             ),
             _ if self._region == (String::new()) => IndexMap::new(),
             _ => return Err(Error::UnsupportedYear),
@@ -735,9 +723,9 @@ impl Rules<'_> {
             _ if self._region == "es-an" => union(
                 union(
                     IndexMap::from([("Día de Andalucía".to_owned(), super::date(year, 2, 28)?)]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                inmaculada_concepcion.clone(),
+                inmaculada_concepcion,
             ),
             _ if self._region == "es-ar" => union(
                 union(
@@ -745,30 +733,29 @@ impl Rules<'_> {
                         "San Jorge / Día de Aragón".to_owned(),
                         super::date(year, 4, 23)?,
                     )]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                inmaculada_concepcion.clone(),
+                inmaculada_concepcion,
             ),
             _ if self._region == "es-as" => union(
                 union(
                     IndexMap::from([("Día de Asturias".to_owned(), super::date(year, 9, 8)?)]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                inmaculada_concepcion.clone(),
+                inmaculada_concepcion,
             ),
-            _ if self._region == "es-cb" => union(
-                union(jueves_santo.clone(), lunes_pascua.clone()),
-                santiago_apostol.clone(),
-            ),
+            _ if self._region == "es-cb" => {
+                union(union(jueves_santo, lunes_pascua), santiago_apostol)
+            }
             _ if self._region == "es-ce" => union(
                 union(
                     IndexMap::from([(
                         "Nuestra Señora de África".to_owned(),
                         super::date(year, 8, 5)?,
                     )]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                fiesta_sacrificio.clone(),
+                fiesta_sacrificio,
             ),
             _ if self._region == "es-cl" => union(
                 union(
@@ -776,9 +763,9 @@ impl Rules<'_> {
                         "Fiesta de Castilla y León".to_owned(),
                         super::date(year, 4, 23)?,
                     )]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                inmaculada_concepcion.clone(),
+                inmaculada_concepcion,
             ),
             _ if self._region == "es-cm" => union(
                 IndexMap::from([
@@ -788,11 +775,11 @@ impl Rules<'_> {
                         super::date(year, 5, 31)?,
                     ),
                 ]),
-                jueves_santo.clone(),
+                jueves_santo,
             ),
             _ if self._region == "es-cn" => union(
                 IndexMap::from([("Día de Canarias".to_owned(), super::date(year, 5, 30)?)]),
-                jueves_santo.clone(),
+                jueves_santo,
             ),
             _ if self._region == "es-ct" => union(
                 union(
@@ -803,16 +790,16 @@ impl Rules<'_> {
                         ),
                         ("San Esteban".to_owned(), super::date(year, 12, 26)?),
                     ]),
-                    lunes_pascua.clone(),
+                    lunes_pascua,
                 ),
-                san_juan.clone(),
+                san_juan,
             ),
             _ if self._region == "es-ex" => union(
                 union(
                     IndexMap::from([("Día de Extremadura".to_owned(), super::date(year, 9, 8)?)]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                inmaculada_concepcion.clone(),
+                inmaculada_concepcion,
             ),
             _ if self._region == "es-ga" => union(
                 IndexMap::from([
@@ -825,7 +812,7 @@ impl Rules<'_> {
                         super::date(year, 7, 25)?,
                     ),
                 ]),
-                jueves_santo.clone(),
+                jueves_santo,
             ),
             _ if self._region == "es-ib" => union(
                 union(
@@ -836,9 +823,9 @@ impl Rules<'_> {
                         ),
                         ("San Esteban".to_owned(), super::date(year, 12, 26)?),
                     ]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                lunes_pascua.clone(),
+                lunes_pascua,
             ),
             _ if self._region == "es-mc" => union(
                 union(
@@ -847,11 +834,11 @@ impl Rules<'_> {
                             "Día de la Región de Murcia".to_owned(),
                             super::date(year, 6, 9)?,
                         )]),
-                        san_jose.clone(),
+                        san_jose,
                     ),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                inmaculada_concepcion.clone(),
+                inmaculada_concepcion,
             ),
             _ if self._region == "es-md" => union(
                 union(
@@ -859,13 +846,13 @@ impl Rules<'_> {
                         "Fiesta de la Comunidad de Madrid".to_owned(),
                         super::date(year, 5, 2)?,
                     )]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                santiago_apostol.clone(),
+                santiago_apostol,
             ),
             _ if self._region == "es-ml" => union(
-                union(jueves_santo.clone(), fiesta_sacrificio.clone()),
-                inmaculada_concepcion.clone(),
+                union(jueves_santo, fiesta_sacrificio),
+                inmaculada_concepcion,
             ),
             _ if self._region == "es-nc" => union(
                 union(
@@ -874,11 +861,11 @@ impl Rules<'_> {
                             "Día de Navarra: San Francisco Javier".to_owned(),
                             super::date(year, 12, 3)?,
                         )]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    lunes_pascua.clone(),
+                    lunes_pascua,
                 ),
-                santiago_apostol.clone(),
+                santiago_apostol,
             ),
             _ if self._region == "es-pv" => union(
                 union(
@@ -887,11 +874,11 @@ impl Rules<'_> {
                             "Día del País Vasco / Euskadiko Eguna".to_owned(),
                             super::date(year, 10, 25)?,
                         )]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    lunes_pascua.clone(),
+                    lunes_pascua,
                 ),
-                santiago_apostol.clone(),
+                santiago_apostol,
             ),
             _ if self._region == "es-ri" => union(
                 union(
@@ -899,9 +886,9 @@ impl Rules<'_> {
                         "Lunes siguiente al Día de La Rioja".to_owned(),
                         super::date(year, 6, 9)?,
                     )]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                lunes_pascua.clone(),
+                lunes_pascua,
             ),
             _ if self._region == "es-vc" => union(
                 union(
@@ -910,11 +897,11 @@ impl Rules<'_> {
                             "Día de la Comunidad Valenciana".to_owned(),
                             super::date(year, 10, 9)?,
                         )]),
-                        san_jose.clone(),
+                        san_jose,
                     ),
-                    lunes_pascua.clone(),
+                    lunes_pascua,
                 ),
-                san_juan.clone(),
+                san_juan,
             ),
             _ if self._region == (String::new()) => IndexMap::new(),
             _ => return Err(Error::UnsupportedYear),
@@ -948,11 +935,11 @@ impl Rules<'_> {
                             "Día de Andalucía".to_owned(),
                             super::date(year, 2, 28)?,
                         )]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    traslado_todos_los_santos.clone(),
+                    traslado_todos_los_santos,
                 ),
-                traslado_constitucion.clone(),
+                traslado_constitucion,
             ),
             _ if self._region == "es-ar" => union(
                 union(
@@ -961,21 +948,21 @@ impl Rules<'_> {
                             "San Jorge, Día de Aragón".to_owned(),
                             super::date(year, 4, 23)?,
                         )]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    traslado_todos_los_santos.clone(),
+                    traslado_todos_los_santos,
                 ),
-                traslado_constitucion.clone(),
+                traslado_constitucion,
             ),
             _ if self._region == "es-as" => union(
                 union(
                     union(
                         IndexMap::from([("Día de Asturias".to_owned(), super::date(year, 9, 8)?)]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    traslado_todos_los_santos.clone(),
+                    traslado_todos_los_santos,
                 ),
-                traslado_constitucion.clone(),
+                traslado_constitucion,
             ),
             _ if self._region == "es-ib" => union(
                 union(
@@ -989,23 +976,20 @@ impl Rules<'_> {
                             super::date(year, 12, 26)?,
                         ),
                     ]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                lunes_pascua.clone(),
+                lunes_pascua,
             ),
             _ if self._region == "es-pv" => union(
-                union(
-                    union(san_jose.clone(), jueves_santo.clone()),
-                    lunes_pascua.clone(),
-                ),
-                santiago_apostol.clone(),
+                union(union(san_jose, jueves_santo), lunes_pascua),
+                santiago_apostol,
             ),
             _ if self._region == "es-cn" => union(
                 union(
                     IndexMap::from([("Día de Canarias".to_owned(), super::date(year, 5, 30)?)]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                traslado_todos_los_santos.clone(),
+                traslado_todos_los_santos,
             ),
             _ if self._region == "es-cb" => union(
                 union(
@@ -1016,19 +1000,19 @@ impl Rules<'_> {
                         ),
                         ("La Bien Aparecida".to_owned(), super::date(year, 9, 15)?),
                     ]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                traslado_constitucion.clone(),
+                traslado_constitucion,
             ),
             _ if self._region == "es-cm" => union(
                 union(
                     union(
                         IndexMap::from([("Corpus Christi".to_owned(), super::date(year, 6, 4)?)]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    lunes_pascua.clone(),
+                    lunes_pascua,
                 ),
-                traslado_todos_los_santos.clone(),
+                traslado_todos_los_santos,
             ),
             _ if self._region == "es-cl" => union(
                 union(
@@ -1037,11 +1021,11 @@ impl Rules<'_> {
                             "Fiesta de la Comunidad Autónoma".to_owned(),
                             super::date(year, 4, 23)?,
                         )]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    traslado_todos_los_santos.clone(),
+                    traslado_todos_los_santos,
                 ),
-                traslado_constitucion.clone(),
+                traslado_constitucion,
             ),
             _ if self._region == "es-ct" => union(
                 union(
@@ -1052,9 +1036,9 @@ impl Rules<'_> {
                         ),
                         ("Sant Esteve".to_owned(), super::date(year, 12, 26)?),
                     ]),
-                    lunes_pascua.clone(),
+                    lunes_pascua,
                 ),
-                san_juan.clone(),
+                san_juan,
             ),
             _ if self._region == "es-ex" => union(
                 union(
@@ -1063,11 +1047,11 @@ impl Rules<'_> {
                             "Día de Extremadura".to_owned(),
                             super::date(year, 9, 8)?,
                         )]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    traslado_todos_los_santos.clone(),
+                    traslado_todos_los_santos,
                 ),
-                traslado_constitucion.clone(),
+                traslado_constitucion,
             ),
             _ if self._region == "es-ga" => union(
                 union(
@@ -1076,21 +1060,21 @@ impl Rules<'_> {
                             "Día Nacional de Galicia (Santiago Apóstol)".to_owned(),
                             super::date(year, 7, 25)?,
                         )]),
-                        san_jose.clone(),
+                        san_jose,
                     ),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                san_juan.clone(),
+                san_juan,
             ),
             _ if self._region == "es-ri" => union(
                 union(
                     union(
                         IndexMap::from([("Día de La Rioja".to_owned(), super::date(year, 6, 9)?)]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    lunes_pascua.clone(),
+                    lunes_pascua,
                 ),
-                traslado_constitucion.clone(),
+                traslado_constitucion,
             ),
             _ if self._region == "es-md" => union(
                 union(
@@ -1099,11 +1083,11 @@ impl Rules<'_> {
                             "Fiesta de la Comunidad de Madrid".to_owned(),
                             super::date(year, 5, 2)?,
                         )]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    traslado_todos_los_santos.clone(),
+                    traslado_todos_los_santos,
                 ),
-                traslado_constitucion.clone(),
+                traslado_constitucion,
             ),
             _ if self._region == "es-mc" => union(
                 union(
@@ -1112,11 +1096,11 @@ impl Rules<'_> {
                             "Día de la Región de Murcia".to_owned(),
                             super::date(year, 6, 9)?,
                         )]),
-                        san_jose.clone(),
+                        san_jose,
                     ),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                traslado_constitucion.clone(),
+                traslado_constitucion,
             ),
             _ if self._region == "es-nc" => union(
                 union(
@@ -1126,13 +1110,13 @@ impl Rules<'_> {
                                 "San Francisco Javier".to_owned(),
                                 super::date(year, 12, 3)?,
                             )]),
-                            san_jose.clone(),
+                            san_jose,
                         ),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    lunes_pascua.clone(),
+                    lunes_pascua,
                 ),
-                traslado_todos_los_santos.clone(),
+                traslado_todos_los_santos,
             ),
             _ if self._region == "es-vc" => union(
                 union(
@@ -1141,11 +1125,11 @@ impl Rules<'_> {
                             "Día de la Comunitat Valenciana".to_owned(),
                             super::date(year, 10, 9)?,
                         )]),
-                        san_jose.clone(),
+                        san_jose,
                     ),
-                    lunes_pascua.clone(),
+                    lunes_pascua,
                 ),
-                san_juan.clone(),
+                san_juan,
             ),
             _ if self._region == "es-ce" => union(
                 union(
@@ -1156,9 +1140,9 @@ impl Rules<'_> {
                         ),
                         ("Día de Ceuta".to_owned(), super::date(year, 9, 2)?),
                     ]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                eid_al_adha.clone(),
+                eid_al_adha,
             ),
             _ if self._region == "es-ml" => union(
                 union(
@@ -1168,11 +1152,11 @@ impl Rules<'_> {
                             ("Virgen de la Victoria".to_owned(), super::date(year, 9, 8)?),
                             ("Día de Melilla".to_owned(), super::date(year, 9, 17)?),
                         ]),
-                        jueves_santo.clone(),
+                        jueves_santo,
                     ),
-                    eid_al_adha.clone(),
+                    eid_al_adha,
                 ),
-                traslado_constitucion.clone(),
+                traslado_constitucion,
             ),
             _ if self._region == (String::new()) => IndexMap::new(),
             _ => return Err(Error::UnsupportedYear),
@@ -1196,9 +1180,9 @@ impl Rules<'_> {
             _ if self._region == "es-an" => union(
                 union(
                     IndexMap::from([("Día de Andalucía".to_owned(), super::date(year, 3, 1)?)]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                lunes_asuncion.clone(),
+                lunes_asuncion,
             ),
             _ if self._region == "es-ar" => union(
                 union(
@@ -1206,16 +1190,16 @@ impl Rules<'_> {
                         "San Jorge / Día de Aragón".to_owned(),
                         super::date(year, 4, 23)?,
                     )]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                lunes_asuncion.clone(),
+                lunes_asuncion,
             ),
             _ if self._region == "es-as" => union(
                 union(
                     IndexMap::from([("Día de Asturias".to_owned(), super::date(year, 9, 8)?)]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                lunes_asuncion.clone(),
+                lunes_asuncion,
             ),
             _ if self._region == "es-ib" => union(
                 union(
@@ -1223,9 +1207,9 @@ impl Rules<'_> {
                         "Día de les Illes Balears".to_owned(),
                         super::date(year, 3, 1)?,
                     )]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                lunes_pascua.clone(),
+                lunes_pascua,
             ),
             _ if self._region == "es-pv" => union(
                 union(
@@ -1233,11 +1217,11 @@ impl Rules<'_> {
                         "Aniversario del primer Gobierno de Euskadi".to_owned(),
                         super::date(year, 10, 7)?,
                     )]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                lunes_pascua.clone(),
+                lunes_pascua,
             ),
-            _ if self._region == "es-cn" => union(jueves_santo.clone(), lunes_asuncion.clone()),
+            _ if self._region == "es-cn" => union(jueves_santo, lunes_asuncion),
             _ if self._region == "es-cb" => union(
                 IndexMap::from([
                     (
@@ -1246,7 +1230,7 @@ impl Rules<'_> {
                     ),
                     ("La Bien Aparecida".to_owned(), super::date(year, 9, 15)?),
                 ]),
-                jueves_santo.clone(),
+                jueves_santo,
             ),
             _ if self._region == "es-cm" => union(
                 IndexMap::from([
@@ -1256,7 +1240,7 @@ impl Rules<'_> {
                         super::date(year, 5, 31)?,
                     ),
                 ]),
-                jueves_santo.clone(),
+                jueves_santo,
             ),
             _ if self._region == "es-cl" => union(
                 union(
@@ -1264,9 +1248,9 @@ impl Rules<'_> {
                         "Fiesta de Castilla y León".to_owned(),
                         super::date(year, 4, 23)?,
                     )]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                lunes_asuncion.clone(),
+                lunes_asuncion,
             ),
             _ if self._region == "es-ct" => union(
                 union(
@@ -1274,9 +1258,9 @@ impl Rules<'_> {
                         "Fiesta Nacional de Cataluña".to_owned(),
                         super::date(year, 9, 11)?,
                     )]),
-                    lunes_pascua.clone(),
+                    lunes_pascua,
                 ),
-                san_juan.clone(),
+                san_juan,
             ),
             _ if self._region == "es-ex" => union(
                 IndexMap::from([
@@ -1286,7 +1270,7 @@ impl Rules<'_> {
                         super::date(year, 10, 11)?,
                     ),
                 ]),
-                jueves_santo.clone(),
+                jueves_santo,
             ),
             _ if self._region == "es-ga" => union(
                 union(
@@ -1294,44 +1278,38 @@ impl Rules<'_> {
                         "Día de las Letras Gallegas".to_owned(),
                         super::date(year, 5, 17)?,
                     )]),
-                    san_jose.clone(),
+                    san_jose,
                 ),
-                jueves_santo.clone(),
+                jueves_santo,
             ),
             _ if self._region == "es-ri" => union(
                 union(
                     IndexMap::from([("Día de La Rioja".to_owned(), super::date(year, 6, 9)?)]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                lunes_pascua.clone(),
+                lunes_pascua,
             ),
-            _ if self._region == "es-md" => union(
-                union(san_jose.clone(), jueves_santo.clone()),
-                lunes_asuncion.clone(),
-            ),
+            _ if self._region == "es-md" => union(union(san_jose, jueves_santo), lunes_asuncion),
             _ if self._region == "es-mc" => union(
                 union(
                     IndexMap::from([(
                         "Día de la Región de Murcia".to_owned(),
                         super::date(year, 6, 9)?,
                     )]),
-                    san_jose.clone(),
+                    san_jose,
                 ),
-                jueves_santo.clone(),
+                jueves_santo,
             ),
-            _ if self._region == "es-nc" => union(
-                union(san_jose.clone(), jueves_santo.clone()),
-                lunes_pascua.clone(),
-            ),
+            _ if self._region == "es-nc" => union(union(san_jose, jueves_santo), lunes_pascua),
             _ if self._region == "es-vc" => union(
                 union(
                     IndexMap::from([(
                         "Día de la Comunitat Valenciana".to_owned(),
                         super::date(year, 10, 9)?,
                     )]),
-                    san_jose.clone(),
+                    san_jose,
                 ),
-                lunes_pascua.clone(),
+                lunes_pascua,
             ),
             _ if self._region == "es-ce" => union(
                 union(
@@ -1339,16 +1317,16 @@ impl Rules<'_> {
                         "Nuestra Señora de África".to_owned(),
                         super::date(year, 8, 5)?,
                     )]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                eid_al_adha.clone(),
+                eid_al_adha,
             ),
             _ if self._region == "es-ml" => union(
                 union(
                     IndexMap::from([("Eid al-Fitr".to_owned(), super::date(year, 3, 10)?)]),
-                    jueves_santo.clone(),
+                    jueves_santo,
                 ),
-                eid_al_adha.clone(),
+                eid_al_adha,
             ),
             _ if self._region == (String::new()) => IndexMap::new(),
             _ => return Err(Error::UnsupportedYear),

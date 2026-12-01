@@ -84,7 +84,7 @@ impl Rules<'_> {
             },
             Holiday {
                 name: "Feriado Morazánico (21 Octubre)".to_owned(),
-                date: (morazanic_week.clone())
+                date: morazanic_week
                     .get(&("viernes".to_owned()))
                     .cloned()
                     .ok_or_else(|| Error::Calculation("Honduras".into()))?,

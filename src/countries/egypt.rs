@@ -352,14 +352,10 @@ impl Rules<'_> {
             },
         ];
         let mut adjusted_holidays = vec![];
-        for holiday in holidays.clone() {
-            adjusted_holidays = [
-                adjusted_holidays.clone(),
-                self.adjust_for_weekend(holiday.clone())?,
-            ]
-            .concat();
+        for holiday in holidays {
+            adjusted_holidays.extend(self.adjust_for_weekend(holiday)?);
         }
-        Ok(adjusted_holidays.clone())
+        Ok(adjusted_holidays)
     }
     pub(super) fn islamic_holidays(&self, year: i32) -> Result<Vec<Holiday>, Error> {
         if (year) < (2005) {
@@ -392,7 +388,7 @@ impl Rules<'_> {
             convert_periods(
                 "Eid al-Adha".to_owned(),
                 year,
-                (eid_al_adha.clone())
+                eid_al_adha
                     .first()
                     .cloned()
                     .ok_or_else(|| Error::Calculation("Egypt".into()))?,
@@ -404,7 +400,7 @@ impl Rules<'_> {
             convert_periods(
                 "Eid al-Fitr".to_owned(),
                 year,
-                (eid_al_fitr.clone())
+                eid_al_fitr
                     .first()
                     .cloned()
                     .ok_or_else(|| Error::Calculation("Egypt".into()))?,
@@ -416,7 +412,7 @@ impl Rules<'_> {
             convert_periods(
                 "Ashura".to_owned(),
                 year,
-                (ashura.clone())
+                ashura
                     .first()
                     .cloned()
                     .ok_or_else(|| Error::Calculation("Egypt".into()))?,
@@ -430,26 +426,26 @@ impl Rules<'_> {
     }
     pub(super) fn adjust_for_weekend(&self, holiday: Holiday) -> Result<Vec<Holiday>, Error> {
         let mut adjusted_holidays = vec![];
-        let date = (holiday.clone()).date;
+        let date = holiday.date;
         if (date_is(date, "friday")) || (date_is(date, "saturday")) {
             adjusted_holidays.push(holiday.clone());
             adjusted_holidays.push(Holiday {
-                name: ("Day off for ".to_owned()) + &((holiday.clone()).name.clone()),
+                name: format!("Day off for {}", holiday.name),
                 date: date_next(date, 0)?,
                 holiday_type: HolidayType::National,
                 region: None,
             });
         } else if (date_is(date, "sunday")) || (date_is(date, "thursday")) {
-            adjusted_holidays.push(holiday.clone());
+            adjusted_holidays.push(holiday);
         } else {
             adjusted_holidays.push(holiday.clone());
             adjusted_holidays.push(Holiday {
-                name: ("Day off for ".to_owned()) + &((holiday.clone()).name.clone()),
+                name: format!("Day off for {}", holiday.name),
                 date: date_next(date, 4)?,
                 holiday_type: HolidayType::National,
                 region: None,
             });
         }
-        Ok(adjusted_holidays.clone())
+        Ok(adjusted_holidays)
     }
 }

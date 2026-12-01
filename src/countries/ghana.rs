@@ -17,22 +17,22 @@ impl Rules<'_> {
             ("Boxing Day".to_owned(), super::date(year, 12, 26)?),
         ]);
         let mut result = vec![];
-        for (name, date) in holidays.clone() {
+        for (name, date) in holidays {
             let observed_day = match () {
-                _ if (name.clone()) == "Christmas Day" => observed_christmas_day(date),
-                _ if (name.clone()) == "Boxing Day" => observed_boxing_day(date),
+                _ if name == "Christmas Day" => observed_christmas_day(date),
+                _ if name == "Boxing Day" => observed_boxing_day(date),
                 _ => self.day_to_next_friday_or_monday(date, year)?,
             };
             if (observed_day).is_some() {
                 result.push(Holiday {
-                    name: name.clone(),
+                    name,
                     date: (observed_day).ok_or_else(|| Error::Calculation("Ghana".into()))?,
                     holiday_type: HolidayType::National,
                     region: None,
                 });
             } else {
                 result.push(Holiday {
-                    name: name.clone(),
+                    name,
                     date,
                     holiday_type: HolidayType::National,
                     region: None,

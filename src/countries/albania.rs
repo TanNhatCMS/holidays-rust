@@ -117,13 +117,13 @@ impl Rules<'_> {
             return Err(Error::UnsupportedYear);
         }
         let mut dates = self.eid_al_fitr_dates()?;
-        let eid_al_fitr_date = (dates.clone())
+        let eid_al_fitr_date = dates
             .get(&(year))
             .and_then(|values| values.first())
             .cloned()
             .unwrap_or_default();
         dates = self.eid_al_adha_dates()?;
-        let eid_al_adha_date = (dates.clone())
+        let eid_al_adha_date = dates
             .get(&(year))
             .and_then(|values| values.first())
             .cloned()
@@ -131,13 +131,13 @@ impl Rules<'_> {
         Ok(vec![
             Holiday {
                 name: "Dita e Bajramit të Madh".to_owned(),
-                date: parse_date(&(format!("{}-{}", year, eid_al_fitr_date.clone())))?,
+                date: parse_date(&(format!("{}-{}", year, eid_al_fitr_date)))?,
                 holiday_type: HolidayType::Religious,
                 region: None,
             },
             Holiday {
                 name: "Dita e Kurban Bajramit".to_owned(),
-                date: parse_date(&(format!("{}-{}", year, eid_al_adha_date.clone())))?,
+                date: parse_date(&(format!("{}-{}", year, eid_al_adha_date)))?,
                 holiday_type: HolidayType::Religious,
                 region: None,
             },
