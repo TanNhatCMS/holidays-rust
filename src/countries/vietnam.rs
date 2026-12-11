@@ -4,44 +4,102 @@ pub(super) struct Rules<'a> {
 }
 impl Rules<'_> {
     pub(super) fn all_holidays(&self, year: i32) -> Result<Vec<Holiday>, Error> {
-        Ok([
-            vec![
-                Holiday {
-                    name: "Tết Dương Lịch".to_owned(),
-                    date: parse_date(&(format!("{}-01-01", year)))?,
-                    holiday_type: HolidayType::National,
-                    region: None,
-                },
-                Holiday {
-                    name: "Ngày Giải Phóng Miền Nam, Thống Nhất Đất Nước".to_owned(),
-                    date: parse_date(&(format!("{}-04-30", year)))?,
-                    holiday_type: HolidayType::National,
-                    region: None,
-                },
-                Holiday {
-                    name: "Ngày Quốc Tế Lao Động".to_owned(),
-                    date: parse_date(&(format!("{}-05-01", year)))?,
-                    holiday_type: HolidayType::National,
-                    region: None,
-                },
-                Holiday {
-                    name: "Ngày Quốc Khánh".to_owned(),
-                    date: parse_date(&(format!("{}-09-02", year)))?,
-                    holiday_type: HolidayType::National,
-                    region: None,
-                },
-            ],
-            self.variable_holidays(year)?,
+        let mut fixed = vec![
+            Holiday {
+                name: "Tết Dương Lịch".to_owned(),
+                date: parse_date(&(format!("{}-01-01", year)))?,
+                holiday_type: HolidayType::National,
+                region: None,
+            },
+            Holiday {
+                name: "Ngày Giải Phóng Miền Nam, Thống Nhất Đất Nước".to_owned(),
+                date: parse_date(&(format!("{}-04-30", year)))?,
+                holiday_type: HolidayType::National,
+                region: None,
+            },
+            Holiday {
+                name: "Ngày Quốc Tế Lao Động".to_owned(),
+                date: parse_date(&(format!("{}-05-01", year)))?,
+                holiday_type: HolidayType::National,
+                region: None,
+            },
+            Holiday {
+                name: "Ngày Quốc Khánh".to_owned(),
+                date: parse_date(&(format!("{}-09-02", year)))?,
+                holiday_type: HolidayType::National,
+                region: None,
+            },
+        ];
+        // Ngày Tổ quốc tri ân - Ngày Thương binh, liệt sĩ, added to Article 112
+        // of the Labour Code by the amendment law effective 1 March 2027.
+        if year >= 2027 {
+            fixed.push(Holiday {
+                name: "Ngày Tổ quốc tri ân - Ngày Thương binh, liệt sĩ".to_owned(),
+                date: parse_date(&(format!("{}-07-27", year)))?,
+                holiday_type: HolidayType::National,
+                region: None,
+            });
+        }
+        // Ngày Văn hóa Việt Nam, a paid holiday from 2026 under Resolution
+        // 28/2026/QH16 (effective 1 July 2026), later added to Article 112.
+        if year >= 2026 {
+            fixed.push(Holiday {
+                name: "Ngày Văn hóa Việt Nam".to_owned(),
+                date: parse_date(&(format!("{}-11-24", year)))?,
+                holiday_type: HolidayType::National,
+                region: None,
+            });
+        }
+        let hung_kings_festival = self.get_hung_kings_festival(year)?;
+        let lunar_new_year = self.get_lunar_new_year_holiday(year)?;
+        let independence_day_extra = self.get_the_extra_day_for_independence_day(year)?;
+        // The Lunar New Year block is excluded from substitute days: its
+        // schedule is decided by the Prime Minister each year.
+        let eligible = [
+            fixed.clone(),
+            hung_kings_festival.clone(),
+            independence_day_extra.clone(),
         ]
-        .concat())
+        .concat();
+        let holidays = [
+            fixed,
+            hung_kings_festival,
+            lunar_new_year,
+            independence_day_extra,
+        ]
+        .concat();
+        let substitutes = Self::substitute_holidays(&eligible, &holidays);
+        Ok([holidays, substitutes].concat())
     }
-    pub(super) fn variable_holidays(&self, year: i32) -> Result<Vec<Holiday>, Error> {
-        Ok([
-            self.get_hung_kings_festival(year)?,
-            self.get_lunar_new_year_holiday(year)?,
-            self.get_the_extra_day_for_independence_day(year)?,
-        ]
-        .concat())
+    /// Nghỉ bù: when a public holiday falls on a Saturday or Sunday, the next
+    /// working day is a substitute day off (Labour Code 2019, Article 111(3)).
+    /// The substitute skips weekends and days that are already holidays, so
+    /// back-to-back weekend holidays such as 30 April and 1 May chain onto
+    /// consecutive working days.
+    fn substitute_holidays(eligible: &[Holiday], holidays: &[Holiday]) -> Vec<Holiday> {
+        let mut occupied: Vec<_> = holidays.iter().map(|holiday| holiday.date).collect();
+        let mut eligible: Vec<&Holiday> = eligible.iter().collect();
+        eligible.sort_by_key(|holiday| holiday.date);
+        let mut substitutes = Vec::new();
+        for holiday in eligible {
+            let weekday = holiday.date.weekday().num_days_from_sunday();
+            if weekday != 0 && weekday != 6 {
+                continue;
+            }
+            let mut date = holiday.date + Duration::days(1);
+            while matches!(date.weekday().num_days_from_sunday(), 0 | 6) || occupied.contains(&date)
+            {
+                date += Duration::days(1);
+            }
+            occupied.push(date);
+            substitutes.push(Holiday {
+                name: format!("{} (nghỉ bù)", holiday.name),
+                date,
+                holiday_type: HolidayType::Observed,
+                region: None,
+            });
+        }
+        substitutes
     }
     pub(super) fn get_hung_kings_festival(&self, year: i32) -> Result<Vec<Holiday>, Error> {
         Ok(vec![Holiday {

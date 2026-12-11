@@ -41,6 +41,12 @@ Orthodox Easter is calculated in the Julian calendar and then converted to Grego
 
 [Labour Code Article 154(2)](https://www.mlsp.government.bg/uploads/37/politiki/trud/zakonodatelstvo/eng/kt-eng-0824.pdf), amended in State Gazette 105/2016 and effective in 2017, establishes substitute non-working days for fixed holidays falling on weekends. Do not apply the recurring rule retroactively to 2016. This does not reconstruct individually declared historical days off.
 
+## Vietnam
+
+- [Resolution 28/2026/QH16](https://xaydungchinhsach.chinhphu.vn/ngay-24-11-hang-nam-la-ngay-van-hoa-viet-nam-nguoi-lao-dong-duoc-nghi-huong-nguyen-luong-119260113152642414.htm), adopted 24 April 2026 and effective 1 July 2026, makes 24 November (Ngày Văn hóa Việt Nam) a paid holiday from 2026.
+- [The Labour Code amendment law adopted 21 November 2026](https://dantri.com.vn/lao-dong-viec-lam/them-2-ngay-nghi-le-277-va-2411-ghi-vao-bo-luat-lao-dong-20261121115503550.htm), effective 1 March 2027, adds both 24 November and 27 July (Ngày Tổ quốc tri ân - Ngày Thương binh, liệt sĩ) to Article 112, so 27 July starts in 2027.
+- [Labour Code 2019, Article 111(3)](https://thuvienphapluat.vn/lao-dong-tien-luong/ngay-nghi-hang-tuan-cua-nguoi-lao-dong-trung-voi-ngay-nghi-le-tet-thi-xu-ly-the-nao-51888.html) gives a substitute day off (nghỉ bù) on the next working day when a public holiday falls on the weekly rest day. The rule is applied to every holiday except the Lunar New Year block, whose schedule the Prime Minister decides each year; individually declared annual schedules are not reconstructed.
+
 ## Differential expectations
 
 `tests/php-parity.json` remains the unmodified pinned PHP reference. `tests/calendar-corrections.json` records fingerprints only for the configurations affected by the rules above. Every other configuration must still match the reference. The regression test checks independently sourced dates and reform boundaries so accepting a new fingerprint alone cannot establish correctness.

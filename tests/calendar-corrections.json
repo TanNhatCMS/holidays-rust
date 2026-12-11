@@ -549,21 +549,21 @@
     "country": "vn",
     "region": null,
     "locale": null,
-    "sha256": "203856c4e837704a3159cce6a5ea75c1e4c42eeb9983e74c6a79c6a48fb1b195",
-    "reason": "tools/calendar-sources.md: Chinese-calendar dates"
+    "sha256": "0514d525c44dfc6783e969b645e7e2e3bd4afcdaf42ed4c852e0c72d1c1dd0d5",
+    "reason": "tools/calendar-sources.md: Chinese-calendar dates; Vietnam substitute days and the 24 November / 27 July holidays"
   },
   {
     "country": "vn",
     "region": null,
     "locale": "unknown",
-    "sha256": "203856c4e837704a3159cce6a5ea75c1e4c42eeb9983e74c6a79c6a48fb1b195",
-    "reason": "tools/calendar-sources.md: Chinese-calendar dates"
+    "sha256": "0514d525c44dfc6783e969b645e7e2e3bd4afcdaf42ed4c852e0c72d1c1dd0d5",
+    "reason": "tools/calendar-sources.md: Chinese-calendar dates; Vietnam substitute days and the 24 November / 27 July holidays"
   },
   {
     "country": "vn",
     "region": null,
     "locale": "en",
-    "sha256": "58301a1fdeeca9f7bf3bda32752acf855970fcf0a50cd4dafe8ac106a82ac475",
-    "reason": "tools/calendar-sources.md: Chinese-calendar dates"
+    "sha256": "ca18edc22c12853c138b0d57360733b416c14168f64e27f5b8029e28de73294c",
+    "reason": "tools/calendar-sources.md: Chinese-calendar dates; Vietnam substitute days and the 24 November / 27 July holidays"
   }
 ]
