@@ -332,6 +332,22 @@ fn calculates_sourced_calendar_dates_instead_of_inheriting_reference_errors() {
         ("gr", 2024, "Πρωτομαγιά", "2024-05-07"),
         ("gr", 1900, "Κυριακή του Πάσχα", "1900-04-22"),
         ("gr", 2100, "Κυριακή του Πάσχα", "2100-05-02"),
+        ("vn", 2026, "Ngày Văn hóa Việt Nam", "2026-11-24"),
+        (
+            "vn",
+            2027,
+            "Ngày Tổ quốc tri ân - Ngày Thương binh, liệt sĩ",
+            "2027-07-27",
+        ),
+        (
+            "vn",
+            2022,
+            "Ngày Giải Phóng Miền Nam, Thống Nhất Đất Nước (nghỉ bù)",
+            "2022-05-02",
+        ),
+        ("vn", 2022, "Ngày Quốc Tế Lao Động (nghỉ bù)", "2022-05-03"),
+        ("vn", 2023, "Ngày Quốc Khánh (nghỉ bù)", "2023-09-04"),
+        ("vn", 2026, "Ngày Giỗ Tổ Hùng Vương (nghỉ bù)", "2026-04-27"),
     ] {
         let holidays = Holidays::for_country(country, year).unwrap().get().unwrap();
         assert!(
@@ -354,4 +370,27 @@ fn calculates_sourced_calendar_dates_instead_of_inheriting_reference_errors() {
             substituted
         );
     }
+    // Vietnam: 24 November starts in 2026 and 27 July in 2027.
+    for (year, name) in [
+        (2025, "Ngày Văn hóa Việt Nam"),
+        (2026, "Ngày Tổ quốc tri ân - Ngày Thương binh, liệt sĩ"),
+    ] {
+        let holidays = Holidays::for_country("vn", year).unwrap().get().unwrap();
+        assert!(
+            !holidays.iter().any(|h| h.name == name),
+            "vn {year}: {name} must not exist yet"
+        );
+    }
+    // The Lunar New Year block never gets automatic substitute days, even
+    // when mùng 1 Tết falls on a Sunday (22 January 2023).
+    let vietnam = Holidays::for_country("vn", 2023).unwrap().get().unwrap();
+    assert!(
+        !vietnam
+            .iter()
+            .any(|h| h.name.contains("Tết Âm Lịch (nghỉ bù)"))
+    );
+    let vietnam = Holidays::for_country("vn", 2026).unwrap().get().unwrap();
+    assert!(vietnam.iter().any(|h| {
+        h.name == "Ngày Giỗ Tổ Hùng Vương (nghỉ bù)" && h.holiday_type == HolidayType::Observed
+    }));
 }
